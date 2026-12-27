@@ -1,0 +1,90 @@
+:root {
+  /* Brand colors */
+  --bal-color-primary: #751d36;
+  --bal-color-primary-hover: #922b49;
+  --bal-color-accent: #e8c56c;
+  --bal-color-accent-strong: #f5d88f;
+  --bal-color-on-accent: #191318;
+
+  /* Backgrounds and surfaces */
+  --bal-color-background: #0f1118;
+  --bal-color-surface: #191d27;
+  --bal-color-surface-raised: #262938;
+  --bal-color-surface-highlight: #32242d;
+
+  /* Text colors */
+  --bal-color-text-primary: #f7f4f1;
+  --bal-color-text-secondary: #c9c2be;
+  --bal-color-text-muted: #aaa5ac;
+
+  /* Borders and interaction */
+  --bal-color-border: #514850;
+  --bal-color-border-strong: #76636e;
+  --bal-color-focus: #f5d88f;
+
+  /* Semantic feedback */
+  --bal-color-success: #7dd8b5;
+  --bal-color-warning: #f1c76c;
+  --bal-color-error: #f58c8c;
+
+  /* Typography */
+  --bal-font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  --bal-font-size-xs: 0.75rem;
+  --bal-font-size-sm: 0.875rem;
+  --bal-font-size-md: 1rem;
+  --bal-font-size-lg: 1.25rem;
+  --bal-font-size-xl: 1.5rem;
+  --bal-font-size-2xl: 2rem;
+  --bal-font-size-3xl: 3rem;
+
+  --bal-font-weight-regular: 400;
+  --bal-font-weight-medium: 500;
+  --bal-font-weight-semibold: 600;
+  --bal-font-weight-bold: 700;
+
+  --bal-line-height-tight: 1.2;
+  --bal-line-height-normal: 1.5;
+
+  /* Spacing */
+  --bal-space-1: 0.25rem;
+  --bal-space-2: 0.5rem;
+  --bal-space-3: 0.75rem;
+  --bal-space-4: 1rem;
+  --bal-space-5: 1.25rem;
+  --bal-space-6: 1.5rem;
+  --bal-space-8: 2rem;
+  --bal-space-10: 2.5rem;
+  --bal-space-12: 3rem;
+  --bal-space-16: 4rem;
+
+  /* Border radius */
+  --bal-radius-sm: 0.375rem;
+  --bal-radius-md: 0.75rem;
+  --bal-radius-lg: 1rem;
+  --bal-radius-xl: 1.5rem;
+  --bal-radius-full: 9999px;
+
+  /* Shadows */
+  --bal-shadow-card:
+    0 8px 24px rgb(0 0 0 / 20%);
+
+  --bal-shadow-elevated:
+    0 16px 48px rgb(0 0 0 / 35%);
+
+  /* Motion */
+  --bal-motion-duration-fast: 120ms;
+  --bal-motion-duration-normal: 200ms;
+  --bal-motion-duration-slow: 350ms;
+  --bal-motion-easing: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bal-motion-duration-fast: 0ms;
+    --bal-motion-duration-normal: 0ms;
+    --bal-motion-duration-slow: 0ms;
+  }
+}
