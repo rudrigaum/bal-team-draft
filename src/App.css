@@ -432,3 +432,105 @@
     transform: none;
   }
 }
+
+/* Application shell */
+
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Main navigation */
+
+.app-navigation {
+  position: absolute;
+  z-index: 1;
+
+  top: clamp(14px, 2vw, 28px);
+  right: max(
+    16px,
+    calc((100vw - 1440px) / 2 + 36px)
+  );
+
+  display: flex;
+  align-items: center;
+  gap: var(--bal-space-2);
+}
+
+.app-navigation button {
+  min-height: 40px;
+  padding: var(--bal-space-2) var(--bal-space-4);
+
+  border: 1px solid var(--bal-color-border);
+  border-radius: var(--bal-radius-full);
+
+  background-color: var(--bal-color-surface);
+  color: var(--bal-color-text-secondary);
+
+  font-size: var(--bal-font-size-sm);
+  font-weight: var(--bal-font-weight-semibold);
+  line-height: var(--bal-line-height-tight);
+
+  transition:
+    background-color var(--bal-motion-duration-normal)
+      var(--bal-motion-easing),
+    border-color var(--bal-motion-duration-normal)
+      var(--bal-motion-easing);
+}
+
+.app-navigation button:hover:not([aria-current='page']) {
+  border-color: var(--bal-color-accent);
+  background-color: var(--bal-color-surface-raised);
+  color: var(--bal-color-text-primary);
+}
+
+.app-navigation button[aria-current='page'] {
+  border-color: var(--bal-color-accent);
+  background-color: var(--bal-color-accent);
+  color: var(--bal-color-on-accent);
+}
+
+.app-navigation button[aria-current='page']:hover {
+  border-color: var(--bal-color-accent-strong);
+  background-color: var(--bal-color-accent-strong);
+}
+
+/* Responsive navigation */
+
+@media (max-width: 1279px) {
+  .app-navigation {
+    position: static;
+
+    width: min(100%, 1600px);
+    margin-inline: auto;
+    padding:
+      var(--bal-space-3)
+      clamp(16px, 2.5vw, 36px)
+      0;
+
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 580px) {
+  .app-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bal-space-2);
+  }
+
+  .app-navigation button {
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--bal-space-2);
+
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-navigation button {
+    transition: none;
+  }
+}
