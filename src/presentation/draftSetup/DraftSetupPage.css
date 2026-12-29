@@ -1,0 +1,361 @@
+.draft-setup {
+  width: min(100%, 1440px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 36px);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-6);
+}
+
+.draft-setup__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-2);
+
+  padding-bottom: var(--bal-space-5);
+  border-bottom: 1px solid var(--bal-color-border);
+}
+
+.draft-setup__eyebrow {
+  margin: 0;
+
+  color: var(--bal-color-accent);
+  font-size: var(--bal-font-size-xs);
+  font-weight: var(--bal-font-weight-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.draft-setup__header h1 {
+  margin: 0;
+
+  color: var(--bal-color-text-primary);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: var(--bal-font-weight-bold);
+  line-height: var(--bal-line-height-tight);
+}
+
+.draft-setup__header > p:last-child {
+  margin: 0;
+
+  color: var(--bal-color-text-secondary);
+  font-size: var(--bal-font-size-sm);
+}
+
+.draft-setup__main {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 0.85fr);
+  gap: var(--bal-space-4);
+
+  width: 100%;
+  align-content: start;
+}
+
+.draft-setup__summary,
+.draft-setup__teams,
+.draft-setup__roster,
+.draft-setup__validation {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+
+  border: 1px solid var(--bal-color-border);
+  border-radius: var(--bal-radius-lg);
+
+  background-color: var(--bal-color-surface);
+  box-shadow: var(--bal-shadow-card);
+}
+
+.draft-setup__summary h2,
+.draft-setup__teams h2,
+.draft-setup__roster h2,
+.draft-setup__validation h2 {
+  margin: 0 0 var(--bal-space-4);
+
+  color: var(--bal-color-text-primary);
+  font-size: var(--bal-font-size-lg);
+  font-weight: var(--bal-font-weight-semibold);
+}
+
+/* Configuration summary */
+
+.draft-setup__summary {
+  grid-column: 1 / -1;
+}
+
+.draft-setup__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bal-space-3);
+
+  margin: 0;
+}
+
+.draft-setup__stats > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--bal-space-2);
+
+  min-width: 0;
+  padding: var(--bal-space-4);
+
+  border: 1px solid var(--bal-color-border);
+  border-radius: var(--bal-radius-md);
+
+  background-color: var(--bal-color-surface-raised);
+}
+
+.draft-setup__stats dt {
+  color: var(--bal-color-text-secondary);
+  font-size: var(--bal-font-size-sm);
+}
+
+.draft-setup__stats dd {
+  margin: 0;
+
+  color: var(--bal-color-accent);
+  font-size: var(--bal-font-size-lg);
+  font-weight: var(--bal-font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* Team configuration */
+
+.draft-setup__teams {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+}
+
+.draft-setup__team-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-4);
+}
+
+.draft-setup__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-2);
+}
+
+.draft-setup__field label {
+  color: var(--bal-color-text-secondary);
+  font-size: var(--bal-font-size-sm);
+  font-weight: var(--bal-font-weight-medium);
+}
+
+.draft-setup__field input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--bal-space-3) var(--bal-space-4);
+
+  border: 1px solid var(--bal-color-border-strong);
+  border-radius: var(--bal-radius-md);
+
+  background-color: var(--bal-color-surface-raised);
+  color: var(--bal-color-text-primary);
+
+  transition:
+    border-color var(--bal-motion-duration-fast)
+      var(--bal-motion-easing);
+}
+
+.draft-setup__field input:hover:not(:disabled) {
+  border-color: var(--bal-color-accent);
+}
+
+.draft-setup__field input[aria-invalid='true'] {
+  border-color: var(--bal-color-error);
+}
+
+.draft-setup__field input:focus-visible {
+  border-color: var(--bal-color-focus);
+}
+
+.draft-setup__field-error {
+  margin: 0;
+
+  color: var(--bal-color-error);
+  font-size: var(--bal-font-size-sm);
+}
+
+/* Athlete roster progress */
+
+.draft-setup__roster {
+  grid-column: 2;
+  grid-row: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-3);
+}
+
+.draft-setup__roster h2 {
+  margin-bottom: 0;
+}
+
+.draft-setup__roster-count {
+  margin: 0;
+
+  color: var(--bal-color-accent);
+  font-size: var(--bal-font-size-lg);
+  font-weight: var(--bal-font-weight-bold);
+}
+
+.draft-setup__roster progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--bal-radius-full);
+
+  background-color: var(--bal-color-surface-raised);
+  accent-color: var(--bal-color-accent);
+}
+
+.draft-setup__roster progress::-webkit-progress-bar {
+  border-radius: var(--bal-radius-full);
+  background-color: var(--bal-color-surface-raised);
+}
+
+.draft-setup__roster progress::-webkit-progress-value {
+  border-radius: var(--bal-radius-full);
+  background-color: var(--bal-color-accent);
+}
+
+.draft-setup__roster progress::-moz-progress-bar {
+  border-radius: var(--bal-radius-full);
+  background-color: var(--bal-color-accent);
+}
+
+.draft-setup__roster > p:last-child {
+  margin: 0;
+
+  color: var(--bal-color-text-secondary);
+  font-size: var(--bal-font-size-sm);
+}
+
+/* Validation feedback */
+
+.draft-setup__validation {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.draft-setup__validation > p {
+  margin: 0;
+
+  color: var(--bal-color-text-secondary);
+  font-size: var(--bal-font-size-sm);
+}
+
+.draft-setup__validation [role='status'] {
+  color: var(--bal-color-success);
+  font-weight: var(--bal-font-weight-semibold);
+}
+
+.draft-setup__validation ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bal-space-2);
+
+  margin: var(--bal-space-3) 0 0;
+  padding-left: var(--bal-space-5);
+
+  color: var(--bal-color-error);
+  font-size: var(--bal-font-size-sm);
+}
+
+.draft-setup__validation li {
+  padding-left: var(--bal-space-1);
+}
+
+/* Draft controls */
+
+.draft-setup__actions {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+.draft-setup__actions button {
+  min-height: 48px;
+  min-width: 220px;
+  padding: var(--bal-space-3) var(--bal-space-6);
+
+  border: 1px solid transparent;
+  border-radius: var(--bal-radius-md);
+
+  background-color: var(--bal-color-accent);
+  color: var(--bal-color-on-accent);
+
+  font-size: var(--bal-font-size-md);
+  font-weight: var(--bal-font-weight-bold);
+
+  transition:
+    background-color var(--bal-motion-duration-normal)
+      var(--bal-motion-easing);
+}
+
+.draft-setup__actions button:hover:not(:disabled) {
+  background-color: var(--bal-color-accent-strong);
+}
+
+.draft-setup__actions button:disabled {
+  border-color: var(--bal-color-border);
+  background-color: var(--bal-color-surface-raised);
+  color: var(--bal-color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .draft-setup__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .draft-setup__summary,
+  .draft-setup__teams,
+  .draft-setup__roster,
+  .draft-setup__validation,
+  .draft-setup__actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 580px) {
+  .draft-setup {
+    gap: var(--bal-space-4);
+  }
+
+  .draft-setup__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .draft-setup__stats > div {
+    padding: var(--bal-space-3);
+  }
+
+  .draft-setup__actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draft-setup__field input,
+  .draft-setup__actions button {
+    transition: none;
+  }
+}
