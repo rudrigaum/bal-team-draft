@@ -93,11 +93,7 @@
   gap: var(--bal-space-2) var(--bal-space-4);
 
   background:
-    linear-gradient(
-      120deg,
-      rgb(117 29 54 / 18%),
-      transparent 65%
-    ),
+    linear-gradient(120deg, rgb(117 29 54 / 18%), transparent 65%),
     var(--bal-color-surface);
 }
 
@@ -167,11 +163,7 @@
   border-color: var(--bal-color-border-strong);
 
   background:
-    radial-gradient(
-      circle at 50% 40%,
-      rgb(117 29 54 / 35%),
-      transparent 75%
-    ),
+    radial-gradient(circle at 50% 40%, rgb(117 29 54 / 35%), transparent 75%),
     var(--bal-color-surface);
 }
 
@@ -229,7 +221,7 @@
   color: var(--bal-color-accent-strong);
 }
 
-.live-draft__reveal [role='status'] {
+.live-draft__reveal [role="status"] {
   padding: var(--bal-space-2) var(--bal-space-3);
 
   border: 1px solid var(--bal-color-success);
@@ -264,10 +256,8 @@
   font-weight: var(--bal-font-weight-bold);
 
   transition:
-    background-color var(--bal-motion-duration-normal)
-      var(--bal-motion-easing),
-    transform var(--bal-motion-duration-fast)
-      var(--bal-motion-easing);
+    background-color var(--bal-motion-duration-normal) var(--bal-motion-easing),
+    transform var(--bal-motion-duration-fast) var(--bal-motion-easing);
 }
 
 .live-draft__controls button:hover:not(:disabled) {
@@ -333,8 +323,7 @@
 
 .live-draft__team ol {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   gap: var(--bal-space-1) var(--bal-space-3);
 
   margin: var(--bal-space-2) 0 0;
@@ -447,10 +436,7 @@
   z-index: 1;
 
   top: clamp(14px, 2vw, 28px);
-  right: max(
-    16px,
-    calc((100vw - 1440px) / 2 + 36px)
-  );
+  right: max(16px, calc((100vw - 1440px) / 2 + 36px));
 
   display: flex;
   align-items: center;
@@ -472,25 +458,23 @@
   line-height: var(--bal-line-height-tight);
 
   transition:
-    background-color var(--bal-motion-duration-normal)
-      var(--bal-motion-easing),
-    border-color var(--bal-motion-duration-normal)
-      var(--bal-motion-easing);
+    background-color var(--bal-motion-duration-normal) var(--bal-motion-easing),
+    border-color var(--bal-motion-duration-normal) var(--bal-motion-easing);
 }
 
-.app-navigation button:hover:not([aria-current='page']) {
+.app-navigation button:hover:not([aria-current="page"]) {
   border-color: var(--bal-color-accent);
   background-color: var(--bal-color-surface-raised);
   color: var(--bal-color-text-primary);
 }
 
-.app-navigation button[aria-current='page'] {
+.app-navigation button[aria-current="page"] {
   border-color: var(--bal-color-accent);
   background-color: var(--bal-color-accent);
   color: var(--bal-color-on-accent);
 }
 
-.app-navigation button[aria-current='page']:hover {
+.app-navigation button[aria-current="page"]:hover {
   border-color: var(--bal-color-accent-strong);
   background-color: var(--bal-color-accent-strong);
 }
@@ -503,10 +487,7 @@
 
     width: min(100%, 1600px);
     margin-inline: auto;
-    padding:
-      var(--bal-space-3)
-      clamp(16px, 2.5vw, 36px)
-      0;
+    padding: var(--bal-space-3) clamp(16px, 2.5vw, 36px) 0;
 
     justify-content: flex-end;
   }
@@ -533,4 +514,172 @@
   .app-navigation button {
     transition: none;
   }
+}
+
+/* Athlete registration */
+
+section[aria-labelledby="athlete-registration-title"] {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: 96px clamp(16px, 3vw, 36px) 40px;
+
+  color: var(--bal-color-text-primary);
+}
+
+section[aria-labelledby="athlete-registration-title"] > h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+section[aria-labelledby="athlete-registration-title"] > form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  padding: 20px;
+  border: 1px solid var(--bal-color-border);
+  border-radius: var(--bal-radius-lg);
+  background-color: var(--bal-color-surface);
+}
+
+section[aria-labelledby="athlete-registration-title"] form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+section[aria-labelledby="athlete-registration-title"] form > div:last-of-type {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+section[aria-labelledby="athlete-registration-title"] label {
+  color: var(--bal-color-text-primary);
+  font-weight: var(--bal-font-weight-semibold);
+}
+
+section[aria-labelledby="athlete-registration-title"] input[type="text"],
+section[aria-labelledby="athlete-registration-title"] select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+
+  border: 1px solid var(--bal-color-border-strong);
+  border-radius: var(--bal-radius-md);
+  background-color: var(--bal-color-surface-raised);
+  color: var(--bal-color-text-primary);
+  font: inherit;
+}
+
+section[aria-labelledby="athlete-registration-title"] input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--bal-color-accent);
+}
+
+section[aria-labelledby="athlete-registration-title"] button {
+  min-height: 44px;
+  padding: 8px 16px;
+
+  border: 1px solid var(--bal-color-border);
+  border-radius: var(--bal-radius-md);
+  background-color: var(--bal-color-surface-raised);
+  color: var(--bal-color-text-primary);
+  font: inherit;
+  font-weight: var(--bal-font-weight-semibold);
+  cursor: pointer;
+}
+
+section[aria-labelledby="athlete-registration-title"]
+  form
+  > button[type="submit"] {
+  background-color: var(--bal-color-accent);
+  border-color: var(--bal-color-accent);
+  color: var(--bal-color-on-accent);
+}
+
+section[aria-labelledby="athlete-registration-title"] button:hover {
+  border-color: var(--bal-color-accent);
+}
+
+section[aria-labelledby="athlete-registration-title"]
+  :is(input, select, button):focus-visible {
+  outline: 3px solid var(--bal-color-accent);
+  outline-offset: 2px;
+}
+
+section[aria-labelledby="athlete-registration-title"] [role="alert"] {
+  margin: 8px 0;
+  color: var(--bal-color-text-primary);
+}
+
+section[aria-labelledby="athlete-registration-title"] > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+section[aria-labelledby="athlete-registration-title"] > ul > li {
+  min-width: 0;
+  padding: 16px;
+
+  border: 1px solid var(--bal-color-border);
+  border-left: 4px solid var(--bal-color-primary);
+  border-radius: var(--bal-radius-md);
+  background-color: var(--bal-color-surface);
+  overflow-wrap: anywhere;
+}
+
+section[aria-labelledby="athlete-registration-title"] > ul h3 {
+  margin: 0 0 8px;
+  color: var(--bal-color-accent);
+}
+
+section[aria-labelledby="athlete-registration-title"] > ul p {
+  margin: 4px 0;
+  color: var(--bal-color-text-secondary);
+}
+
+section[aria-labelledby="athlete-registration-title"] > ul button {
+  margin: 12px 8px 0 0;
+}
+
+section[aria-labelledby="athlete-registration-title"] > section {
+  margin-top: 20px;
+  padding: 16px;
+
+  border: 1px solid var(--bal-color-border-strong);
+  border-radius: var(--bal-radius-md);
+  background-color: var(--bal-color-surface);
+}
+
+section[aria-labelledby="athlete-registration-title"] > section button {
+  margin: 0 8px 8px 0;
+}
+
+@media (max-width: 1279px) {
+  section[aria-labelledby="athlete-registration-title"] {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  section[aria-labelledby="athlete-registration-title"] > form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+}
+
+section[aria-labelledby="athlete-registration-title"] > h2:focus {
+  outline: 3px solid var(--bal-color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
